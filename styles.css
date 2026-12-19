@@ -1,0 +1,651 @@
+/* ==================================
+   TIPOGRAFÍAS
+================================== */
+
+@font-face {
+    font-family: Titulo;
+    src: url("./fonts/CormorantGaramond_400Regular.woff");
+}
+
+@font-face {
+    font-family: Firma;
+    src: url("./fonts/Caveat_400Regular.woff");
+}
+
+@font-face {
+    font-family: Texto;
+    src: url("./fonts/DMSans_400Regular.woff");
+}
+
+@font-face {
+    font-family: Texto;
+    src: url("./fonts/DMSans_700Bold.woff");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: Lora;
+    src: url("./fonts/Lora_400Regular.woff");
+}
+
+/* ==================================
+   CONFIGURACIÓN GENERAL
+================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+
+    color: #601b30;
+
+    font-family: Texto, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+
+    background: linear-gradient(
+        #ffe0cf,
+        #ffb9b6
+    );
+
+    --dia: url("./atardecer.webp");
+    --noche: url("./noche.webp");
+
+    transition: color 1s;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+/* ==================================
+   FONDOS
+================================== */
+
+body::before,
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: -2;
+
+    background: var(--dia) center / cover;
+}
+
+body::after {
+    background: #101136
+                var(--noche)
+                center / cover;
+
+    opacity: 0;
+
+    transition: opacity 1.8s ease-in-out;
+}
+
+body.noche {
+    color: #fff6e9;
+    text-shadow: 0 2px 9px #110c35;
+}
+
+.noche::after {
+    opacity: 1;
+}
+
+/* ==================================
+   ENCABEZADO
+================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 4vw;
+    gap: 8px;
+
+    font-family: Firma, cursive;
+    font-size: 26px;
+}
+
+/* ==================================
+   BOTONES
+================================== */
+
+button,
+a {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+button {
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 40px;
+
+    background: linear-gradient(
+        135deg,
+        #bd3156,
+        #921535
+    );
+
+    color: white;
+
+    transition: all 0.3s;
+
+    box-shadow: 0 6px 20px #8e17352b;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#musica {
+    font-family: Texto, Arial;
+    font-size: 15px;
+
+    background: #fff4ea;
+    color: #761d3b;
+
+    white-space: nowrap;
+
+    backdrop-filter: blur(10px);
+}
+
+/* ==================================
+   CONTENIDO PRINCIPAL
+================================== */
+
+main {
+    width: 50%;
+
+    min-height: calc(100svh - 110px);
+
+    display: grid;
+    place-items: center;
+
+    padding: 2vh 3vw 9vh;
+}
+
+section {
+    width: 100%;
+    text-align: center;
+
+    animation: aparecer 0.8s both;
+}
+
+time {
+    font-family: Texto, Arial;
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    font-family: Titulo, Georgia, serif;
+    font-weight: normal;
+
+    font-size: clamp(48px, 6vw, 105px);
+
+    line-height: 1;
+
+    margin: 20px 0;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 150px);
+    letter-spacing: -0.04em;
+}
+
+h1 img {
+    display: block;
+
+    width: 3.7em;
+    max-width: 100%;
+
+    margin: -0.1em auto 0;
+}
+
+p {
+    max-width: 410px;
+    margin: 16px auto;
+
+    text-wrap: balance;
+}
+
+strong {
+    color: #a01340;
+}
+
+/* ==================================
+   SOBRE DE AMOR
+================================== */
+
+#abrir,
+.texto {
+    background: none;
+    color: inherit;
+    box-shadow: none;
+}
+
+#abrir,
+.firma,
+h3 {
+    font-family: Firma, cursive;
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+#abrir span {
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 12px;
+
+    width: 124px;
+    height: 74px;
+
+    border-radius: 6px;
+
+    background: conic-gradient(
+        from 60deg,
+        #ffc0ad 120deg,
+        #ffe0ce 0 240deg,
+        #fff1dd 0
+    );
+
+    box-shadow: 0 9px 18px #86193240;
+
+    transform: rotate(-6deg);
+
+    color: #ac1943;
+
+    transition: transform 0.5s;
+}
+
+#abrir:hover span {
+    transform: rotate(0deg) scale(1.1);
+}
+
+#abrir.abriendo span {
+    transform: translateY(-18px)
+               rotate(0)
+               scale(1.16);
+}
+
+/* ==================================
+   CARTA ROMÁNTICA
+================================== */
+
+dialog {
+    width: min(540px, 93vw);
+
+    max-height: 88dvh;
+
+    border: none;
+    border-radius: 22px;
+
+    padding: 26px;
+
+    background: #fff8ef;
+    color: #612039;
+
+    text-shadow: none;
+
+    font-family: Lora, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    box-shadow: 0 25px 90px #3f102855;
+
+    scrollbar-width: thin;
+    scrollbar-color: #dfa69f transparent;
+}
+
+dialog[open] {
+    animation: aparecer 0.45s both;
+}
+
+dialog::backdrop {
+    background: #22091e75;
+    backdrop-filter: blur(7px);
+}
+
+dialog p {
+    text-align: left;
+    text-wrap: pretty;
+}
+
+dialog h2 {
+    font-family: Firma, cursive;
+    font-size: 36px;
+
+    margin: 8px 0 16px;
+}
+
+.cerrar {
+    display: block;
+
+    margin-left: auto;
+    margin-right: 0;
+
+    padding: 4px 10px;
+
+    font-size: 22px;
+}
+
+.firma {
+    color: #a01340;
+    margin-top: 25px;
+}
+
+/* ==================================
+   ESTRELLAS INTERACTIVAS
+================================== */
+
+#luces {
+    display: flex;
+    justify-content: space-between;
+
+    max-width: 440px;
+
+    margin: 30px auto 40px;
+}
+
+#luces button {
+    background: #fff1bf12;
+
+    border: 1px solid #ffe5ab88;
+    border-radius: 50%;
+
+    width: clamp(46px, 12vw, 66px);
+
+    aspect-ratio: 1;
+
+    padding: 0;
+
+    color: #ffe1a2;
+
+    font-family: Georgia, serif;
+    font-size: 32px;
+
+    text-shadow: 0 0 13px #ffbc56;
+
+    animation: brillar 2.5s infinite alternate;
+}
+
+#luces button:nth-child(odd) {
+    translate: 0 18px;
+}
+
+#luces button:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+#luces button:nth-child(3) {
+    animation-delay: 1s;
+}
+
+#luces button:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+#luces button:hover {
+    transform: scale(1.2);
+}
+
+#luces .vista {
+    background: #8c426d;
+    color: white;
+
+    border-color: #ffc98c;
+
+    box-shadow: 0 0 20px #ffbf7555;
+}
+
+h3,
+.noche .firma {
+    color: #ffc9df;
+    margin: 16px auto;
+}
+
+#mensaje {
+    min-height: 8em;
+}
+
+#nota {
+    font-family: Lora, Georgia, serif;
+    font-size: 17px;
+}
+
+.texto,
+a {
+    display: block;
+
+    font-size: 16px;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    margin: 8px auto;
+}
+
+a:hover {
+    color: #ffd3e3;
+}
+
+/* ==================================
+   CORAZÓN FINAL
+================================== */
+
+#corazon {
+    width: 150px;
+
+    stroke: #ffe3b3;
+    stroke-width: 1.5;
+
+    fill: none;
+
+    stroke-dasharray: 1;
+
+    filter: drop-shadow(0 0 8px #ff91bd);
+
+    animation: trazo 2.5s both;
+}
+
+#final {
+    animation: aparecer 1.2s both;
+}
+
+#regalo,
+#pedir {
+    background: linear-gradient(
+        135deg,
+        #ffe5da,
+        #ffb8d0
+    );
+
+    color: #661c38;
+}
+
+/* ==================================
+   REGALO ESPECIAL
+================================== */
+
+#baile img {
+    width: 100%;
+    height: auto;
+
+    margin: 15px 0;
+
+    transform: rotate(-2deg);
+
+    filter: drop-shadow(
+        0 10px 12px #00000030
+    );
+}
+
+#baile a {
+    color: #8f1742;
+}
+
+/* ==================================
+   PARTÍCULAS
+================================== */
+
+.chispa {
+    position: fixed;
+
+    pointer-events: none;
+
+    color: #fff1b7;
+
+    z-index: -1;
+
+    text-shadow: 0 0 10px #ffca75;
+}
+
+/* ==================================
+   ANIMACIONES
+================================== */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes trazo {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+@keyframes brillar {
+
+    from {
+        box-shadow: 0 0 5px #ffcf7033;
+    }
+
+    to {
+        box-shadow: 0 0 22px #ffcf7077;
+    }
+
+}
+
+/* ==================================
+   ADAPTACIÓN PARA CELULAR
+================================== */
+
+@media (orientation: portrait) {
+
+    body {
+        --dia: url("./atardecer-movil.webp");
+
+        --noche: url("./noche-movil.webp");
+
+        font-size: 16px;
+    }
+
+    header {
+        font-size: 20px;
+        padding: 14px 4vw;
+    }
+
+    #musica {
+        padding: 10px 12px;
+    }
+
+    main {
+        width: 100%;
+
+        min-height: 60svh;
+
+        padding: 18px 6vw 35svh;
+    }
+
+    h1 {
+        font-size: 16vw;
+    }
+
+    h2 {
+        font-size: 12vw;
+    }
+
+    time {
+        font-size: 11px;
+
+        letter-spacing: 1px;
+    }
+
+    #abrir span {
+        width: 100px;
+        height: 58px;
+    }
+
+    #abrir {
+        font-size: 26px;
+    }
+
+    dialog {
+        padding: 22px;
+        font-size: 16px;
+    }
+
+    #nota {
+        font-size: 16px;
+    }
+
+    #corazon {
+        width: 125px;
+    }
+
+    .firma {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

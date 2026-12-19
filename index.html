@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi bello cielo estrellado ❤️</title>
+
+    <link rel="icon" href="./corazon.svg">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <script src="./script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <span>
+            ♡ Para mi bello cielo estrellado
+        </span>
+
+        <button id="musica">
+            ♫ Música
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section id="portada">
+
+            <time datetime="2026-12-18">
+
+                ✦ 18 DE DICIEMBRE DE 2026 ✦
+
+            </time>
+
+            <h1>
+
+                ¡Lo lograste,
+
+                <img src="./amor.svg"
+                     alt="mi amor!">
+
+            </h1>
+
+            <p>
+
+                ¡Estoy tan orgulloso de ti!
+
+                <br>
+
+                Con ese <strong>Sobresaliente</strong>
+                estás a un paso de ser licenciada en
+                Administración de Empresas.
+
+            </p>
+
+            <button id="abrir">
+
+                <span>♥</span>
+
+                Abrir mi carta
+
+            </button>
+
+        </section>
+
+        <!-- ESTRELLAS INTERACTIVAS -->
+
+        <section id="mapa" hidden>
+
+            <h2>Un cielo para ti</h2>
+
+            <p id="guia">
+
+                Toca las cinco estrellas.
+                Guardé algo para ti en cada una.
+
+            </p>
+
+            <div id="luces"></div>
+
+            <div id="mensaje" aria-live="polite">
+
+                <h3 id="titulo">
+
+                    Por si alguna vez te lo preguntas…
+
+                </h3>
+
+                <p id="nota">
+
+                    Así se ve mi cielo desde que estás en él.
+
+                </p>
+
+            </div>
+
+            <button id="pedir" hidden>
+
+                ✦ Descubre mi deseo
+
+            </button>
+
+            <button class="texto" id="releer">
+
+                Volver a la carta
+
+            </button>
+
+        </section>
+
+        <!-- DESEO FINAL -->
+
+        <section id="final" hidden>
+
+            <svg id="corazon"
+                 viewBox="0 0 180 110">
+
+                <path
+                    pathLength="1"
+                    d="M90 97
+                       L54 72
+                       33 44
+                       41 21
+                       68 14
+                       90 33
+                       112 14
+                       139 21
+                       147 44
+                       126 72Z"/>
+
+            </svg>
+
+            <h2>Pedí un deseo…</h2>
+
+            <p>
+
+                Que de aquí a viejitos, cada vez que
+                me digas «¡Mi Rubencito, lo logré!»,
+                yo esté a tu lado para abrazarte.
+
+            </p>
+
+            <p class="firma">
+
+                Te amo, mi bello cielo estrellado.
+
+            </p>
+
+            <button id="regalo">
+
+                ♡ Un regalo para ti
+
+            </button>
+
+            <a href="./mi-cielo-estrellado.png"
+               download="Nuestro-cielo.png">
+
+                Guardar fondo de pantalla
+
+            </a>
+
+            <button class="texto" id="volver">
+
+                Volver al inicio
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- CARTA ROMÁNTICA -->
+
+    <dialog id="carta">
+
+        <button class="cerrar texto"
+                id="cerrar">
+
+            ✕
+
+        </button>
+
+        <h2>Mi bello cielo estrellado,</h2>
+
+        <p>
+
+            Cuando supe que sacaste
+            <strong>Sobresaliente</strong>,
+            me dieron ganas de abrazarte bien fuerte
+            y de gritarle a todo el mundo
+            «¡Esa es mi novia!».
+
+        </p>
+
+        <p>
+
+            Ya me imagino el día en que digan tu
+            nombre junto a las palabras
+            «licenciada en Administración de Empresas».
+            Voy a ser el que más aplauda y,
+            seguramente, el primero al que se le
+            salgan las lágrimas.
+
+        </p>
+
+        <p>
+
+            Hoy quiero que tú también te aplaudas.
+            Piensa en todo lo que te costó llegar
+            hasta aquí y date un ratito para decir
+            «lo hice». Te lo ganaste, mi amor.
+
+        </p>
+
+        <p>
+
+            Admiro profundamente a la mujer que eres,
+            tu inteligencia, tu dedicación y esas ganas
+            tan bonitas que tienes de cumplir tus sueños.
+
+        </p>
+
+        <p>
+
+            Espero que la vida me permita acompañarte
+            en cada uno de tus logros, abrazarte en
+            tus días difíciles y celebrar contigo cada
+            pequeña y gran victoria.
+
+        </p>
+
+        <p>
+
+            Qué bonito es que me digas «mi Rubencito».
+            Y qué suerte la mía poder verte cumplir
+            tus sueños tan de cerquita.
+
+        </p>
+
+        <p class="firma">
+
+            Te amo,
+
+            <br>
+
+            Tu Rubencito ♡
+
+        </p>
+
+        <button id="continuar">
+
+            ✨ Mira nuestro cielo
+
+        </button>
+
+    </dialog>
+
+    <!-- REGALO ESPECIAL -->
+
+    <dialog id="baile">
+
+        <button class="cerrar texto"
+                id="cerrarBaile">
+
+            ✕
+
+        </button>
+
+        <h2>¿Me concedes este baile?</h2>
+
+        <p>
+
+            La próxima vez que nos veamos,
+            enséñame esta entrada. Me toca tomar
+            tu mano y bailar contigo hasta que
+            se acabe la canción.
+
+        </p>
+
+        <img src="./entrada.png"
+             alt="Una entrada para bailar juntos">
+
+        <button id="vals">
+
+            ♫ Escuchar el vals
+
+        </button>
+
+        <a href="./entrada.png"
+           download="Un-baile-contigo.png">
+
+            Guardar mi entrada
+
+        </a>
+
+    </dialog>
+
+    <!-- MÚSICA -->
+
+<audio id="melodia"
+       src="./LoveStory.mp3"
+       preload="none"
+       loop>
+</audio>
+
+</body>
+
+</html>
